@@ -1,0 +1,146 @@
+SK LANTERNA 1.2 - DOCUMENTAÇÃO TÉCNICA
+by Samuka Games
+======================================
+
+IDENTIFICAÇÃO
+-------------
+- Pacote: br.samuca.sklanterna
+- Versão: 1.2 (versionCode 3), instala por cima da 1.1
+  (mesma chave de assinatura).
+- minSdk 26, targetSdk 35, compileSdk 35
+- Linguagem: Java nativo, interface construída por código,
+  sem dependências externas, sem internet e sem conta.
+- Código-fonte: ~/workspace/projects/sk-lanterna-android/
+  (neste pacote, SK-LANTERNA-codigo-fonte.zip, sem chave de
+  assinatura, senhas ou pasta build).
+
+MUDANÇAS DA 1.2 (correção de marca)
+------------------------------------
+- Marca corrigida para "Samuka Games" (com K) na tela do
+  aplicativo, manual, documentação e README. Pacote
+  Android (br.samuca.sklanterna) e chave de assinatura
+  inalterados; nenhuma mudança de funcionalidade em
+  relação à 1.1 aprovada pelo usuário no POCO C75.
+
+MUDANÇAS DA 1.1 (relato do usuário na 1.0)
+------------------------------------------
+Relato: depois de acesa, a lanterna exigia apertar botão
+para apagar; o segundo balanço não alternava de forma
+confiável. Pedido: ativar uma vez, balançar acende,
+balançar apaga, sem botão nem confirmação.
+- Tela simplificada: removido o botão manual Ligar/Desligar
+  lanterna; um único botão principal Ativar/Desativar
+  balanço, estado claro (Balanço ATIVADO/desativado,
+  Lanterna ACESA/apagada), sensibilidade e desligamento
+  automático opcional (padrão Nunca) como opções secundárias.
+- Persistência: preferência balanco_ativado. Ao abrir o app
+  com ela ligada, o monitoramento retoma automaticamente,
+  sem confirmação. Notificação pedida só na primeira
+  ativação (notif_pedido); se negada, funciona e avisa uma vez.
+- Detecção reescrita (ver algoritmo): limiares mais baixos,
+  janela maior, debounce curto e reset completo de estado,
+  corrigindo o segundo balanço preso da 1.0.
+- Ao desativar (botão ou notificação), a lanterna apaga
+  junto, para não ficar acesa sem controle.
+- BootReceiver novo (RECEIVE_BOOT_COMPLETED) para reativar
+  após reiniciar, somente se balanco_ativado estiver ligado.
+
+ARQUITETURA
+-----------
+- MainActivity: tela única, botão principal de balanço,
+  estado, sensibilidade, desligamento automático e
+  instruções. Atualiza o estado a cada 700 ms enquanto
+  visível. Retoma o serviço ao abrir se balanco_ativado.
+- ShakeService: foreground service que ouve o acelerômetro
+  e alterna a lanterna nos dois sentidos. Notificação
+  persistente de baixa importância com ação "Parar".
+  Sensor registrado uma única vez (flag sensorRegistered),
+  mesmo com onStartCommand repetido. START_STICKY; em
+  reinício pelo sistema (intent nulo) só volta a ouvir se
+  balanco_ativado estiver ligado.
+- BootReceiver: em BOOT_COMPLETED/QUICKBOOT_POWERON, se
+  balanco_ativado, tenta startForegroundService. No
+  Android 12+, FGS specialUse não está na lista de exceções
+  de início a partir do boot, então o sistema pode recusar
+  (ForegroundServiceStartNotAllowedException); nesse caso
+  grava boot_pendente e o monitoramento volta na primeira
+  abertura do app. Limitação real do Android, documentada
+  no manual, sem promessa de início garantido no boot.
+- TorchHelper: flash via CameraManager.setTorchMode (sem
+  abrir a câmera), câmera traseira com flash, callback de
+  torch para sincronizar estado e desligamento automático.
+
+ALGORITMO DE DETECÇÃO DO BALANÇO (1.1)
+--------------------------------------
+- Sensor: acelerômetro (TYPE_ACCELEROMETER),
+  SENSOR_DELAY_GAME. Tempo por SystemClock.elapsedRealtime.
+- Filtro passa-baixa (alfa 0,85) estima a gravidade; o
+  movimento é a aceleração linear (leitura menos gravidade).
+- Pico: magnitude da aceleração linear cruzando o limiar:
+  Baixa 16 m/s², Média 12 m/s² (padrão), Alta 8,5 m/s².
+  (Na 1.0 eram 19/14/10, altos demais no aparelho testado.)
+- Alternar exige DOIS picos firmes em janela de até
+  1200 ms, separação mínima de 140 ms e queda abaixo de
+  45% do limiar entre picos (histerese).
+- Debounce de 900 ms após alternar (era 1500 ms), só para
+  não alternar duas vezes no mesmo gesto. Picos durante o
+  debounce são ignorados SEM registrar firstPeakAt.
+- Reset completo do estado (aboveThreshold, aboveSince,
+  firstPeakAt, gravidade) após cada alternância.
+- Timeouts de segurança: aboveThreshold destrava após
+  600 ms acima do limiar; firstPeakAt expira após a janela.
+  Nenhum estado fica preso esperando o próximo pico, que
+  era o defeito provável do segundo balanço na 1.0.
+- Confirmação por vibração, sem nada na tela: acendeu =
+  uma vibração de 80 ms; apagou = duas de 45 ms.
+
+SERVIÇO EM SEGUNDO PLANO (ANDROID 16)
+-------------------------------------
+- Foreground service tipo specialUse, com propriedade
+  android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE (Android 14+).
+- Permissões: FOREGROUND_SERVICE,
+  FOREGROUND_SERVICE_SPECIAL_USE, POST_NOTIFICATIONS
+  (runtime, só na primeira ativação), VIBRATE, WAKE_LOCK,
+  FLASHLIGHT, RECEIVE_BOOT_COMPLETED.
+- WakeLock parcial enquanto ativado, para o acelerômetro
+  entregar eventos com a tela apagada; liberado ao parar.
+- Se o usuário forçar a parada do app, o monitoramento só
+  volta ao abrir o app (retomada automática pela
+  preferência, sem precisar ativar de novo).
+
+LANTERNA
+--------
+- CameraManager.setTorchMode na câmera traseira com
+  FLASH_INFO_AVAILABLE; sem permissão de câmera.
+- Erros com mensagem clara: sem flash, câmera em uso.
+- Desligamento automático por Handler no processo; se o
+  processo for morto com a lanterna acesa, pode não ocorrer
+  (limitação conhecida). Padrão Nunca.
+
+BUILD
+-----
+- build.sh próprio: aapt2 compile/link, javac (UTF-8,
+  source/target 8, bootclasspath android-35), d8, zipalign,
+  apksigner. Versão 1.2, versionCode 3.
+- Toolchain: JDK 17 e Android SDK (plataforma 35,
+  build-tools 35.0.0) em ~/workspace/tools/.
+- Mesma chave da 1.0 em signing/ (fora do ZIP e dos
+  documentos), instala por cima mantendo preferências.
+  Esquemas v2 e v3; v1 não gerado (minSdk 26).
+- Validações da 1.2: build limpo, apksigner verify,
+  aapt2 dump badging, zipalign -c, ZIP conferido sem
+  signing/, build/, senhas ou segredos. (Resultados no
+  relatório de entrega.)
+
+LIMITAÇÕES REAIS
+----------------
+- Detecção depende do acelerômetro e do jeito de balançar;
+  sensibilidade ideal varia por aparelho e pessoa.
+- Falso positivo andando/no bolso, principalmente em Alta.
+- Fabricantes podem restringir segundo plano por economia
+  de bateria; se parar com tela apagada, liberar o app da
+  otimização de bateria pode ajudar.
+- Início automático após reiniciar pode ser bloqueado pelo
+  Android 12+ (ver BootReceiver); abrir o app retoma.
+- Não testado no aparelho na entrega; validação foi de
+  compilação/assinatura. Teste real é no POCO C75.

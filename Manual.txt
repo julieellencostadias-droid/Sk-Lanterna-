@@ -1,0 +1,114 @@
+SK LANTERNA 1.2 - MANUAL DE USO
+by Samuka Games
+================================
+
+O QUE É
+-------
+Lanterna que acende e apaga só balançando o celular.
+Você ativa uma única vez e depois não precisa tocar em
+nenhum botão: balançou, acende; balançou de novo, apaga.
+
+Não precisa de conta nem de internet.
+
+NOVIDADE DA 1.2
+---------------
+- Correção da marca: agora é "by Samuka Games", com K, na
+  tela do aplicativo e nos documentos. Nada muda no uso:
+  a função aprovada na 1.1 continua igual.
+
+O QUE MUDOU NA 1.1
+------------------
+- Um botão só na tela: "Ativar balanço". O botão manual de
+  ligar/desligar saiu para não confundir.
+- Ativou uma vez, fica ativado: mesmo fechando o aplicativo,
+  ao abrir de novo ele já está ouvindo, sem pedir nada.
+- Detecção refeita para o segundo balanço apagar de verdade,
+  sem depender de botão nem confirmação.
+
+INSTALAÇÃO
+----------
+1. Baixe o arquivo SK-LANTERNA-1.2.apk direto da conversa.
+2. Toque nele para instalar. Ele instala por cima da 1.1 (e da 1.0),
+   mantendo suas escolhas. Se o Android perguntar, permita
+   instalar aplicativos desta fonte.
+3. Abra o SK Lanterna.
+
+USO
+---
+1. Toque em "Ativar balanço" uma única vez. Na primeira vez
+   ele pode pedir permissão de notificações: pode permitir
+   ou negar, o balanço funciona dos dois jeitos.
+2. Segure o celular firme e faça dois movimentos firmes
+   para baixo, tipo cortar o ar: a lanterna ACENDE e o
+   celular vibra uma vez.
+3. Faça o mesmo balanço de novo: a lanterna APAGA e o
+   celular vibra duas vezinhas.
+4. Repita quantas vezes quiser, inclusive com a tela
+   apagada e com o aplicativo minimizado.
+
+O cartão no topo mostra o estado: lanterna ACESA ou
+apagada, balanço ATIVADO ou desativado.
+
+DESATIVAR
+---------
+Toque em "Desativar balanço" na tela, ou em "Parar" na
+notificação. Ao desativar, a lanterna apaga junto, para
+não ficar acesa sem controle.
+
+SENSIBILIDADE
+-------------
+- Baixa: exige balanço mais forte. Melhor para evitar
+  acender andando ou no bolso.
+- Média: equilíbrio, recomendada (é o padrão).
+- Alta: responde a balanço mais leve.
+
+DESLIGAR SOZINHA (OPCIONAL)
+---------------------------
+Padrão: Nunca. Se quiser, escolha 1, 5 ou 10 minutos e a
+lanterna apaga sozinha depois desse tempo acesa. Balançar
+para apagar continua funcionando a qualquer momento.
+
+SEGUNDO PLANO, TELA APAGADA E REINÍCIO
+--------------------------------------
+Com o balanço ativado, ele funciona com a tela apagada e
+com o aplicativo minimizado. Uma notificação fica visível
+avisando que está ouvindo, com botão "Parar". Isso é
+exigência do Android para esse tipo de serviço.
+
+Se o celular reiniciar com o balanço ativado, o aplicativo
+tenta voltar a ouvir sozinho. O Android atual pode bloquear
+esse início automático; nesse caso, basta abrir o SK
+Lanterna uma vez depois de reiniciar que ele retoma
+sozinho, sem precisar ativar de novo.
+
+PERMISSÕES
+----------
+- Notificações: pedida só na primeira ativação, para mostrar
+  o aviso do monitoramento. Se negar, o balanço funciona,
+  mas o aviso fica escondido.
+- O aplicativo não pede acesso a fotos, contatos,
+  localização nem internet.
+
+AVISOS
+------
+- No bolso ou andando, movimentos fortes podem acender a
+  lanterna sem querer. Se acontecer, use sensibilidade
+  Baixa ou desative o balanço quando não precisar.
+- O monitoramento usa um pouco de bateria, porque o sensor
+  de movimento fica ouvindo. Desative quando não for usar.
+- Se você forçar a parada do aplicativo nas configurações
+  do Android, o balanço para até você abrir o aplicativo
+  de novo (aí ele retoma sozinho, se estava ativado).
+
+SOLUÇÃO DE PROBLEMAS
+--------------------
+- Balançou e não acendeu: confirme que o cartão diz
+  "Balanço: ATIVADO", balance mais firme ou use
+  sensibilidade Alta. São dois movimentos claros, um logo
+  depois do outro, sem sacudir sem parar.
+- Acendeu mas não apaga balançando: espere um segundo e
+  repita os dois movimentos firmes. Se continuar, aumente
+  a sensibilidade para Alta e me avise.
+- Acende sozinho andando: use sensibilidade Baixa.
+- Não acende de jeito nenhum: feche aplicativos de câmera
+  abertos, pois a câmera em uso pode bloquear o flash.
